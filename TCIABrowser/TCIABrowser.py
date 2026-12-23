@@ -224,7 +224,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     verticalheader.setDefaultSectionSize(20)
     patientsVBoxLayout1.setSpacing(0)
     patientsVBoxLayout2.setSpacing(0)
-    patientsVBoxLayout1.setMargin(0)
+    patientsVBoxLayout1.setContentsMargins(0, 0, 0, 0)
     patientsVBoxLayout2.setContentsMargins(7, 3, 7, 7)
     self.patientsTableWidget.setEditTriggers(qt.QAbstractItemView.NoEditTriggers)
 
@@ -258,7 +258,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     self.studiesTableWidgetHeader.setDefaultAlignment(qt.Qt.AlignLeft)
     studiesSelectOptionsWidget = qt.QWidget()
     studiesSelectOptionsLayout = qt.QHBoxLayout(studiesSelectOptionsWidget)
-    studiesSelectOptionsLayout.setMargin(0)
+    studiesSelectOptionsLayout.setContentsMargins(0, 0, 0, 0)
     studiesVBoxLayout2.addWidget(studiesSelectOptionsWidget)
     studiesSelectLabel = qt.QLabel('Select:')
     studiesSelectOptionsLayout.addWidget(studiesSelectLabel)
@@ -273,7 +273,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     studiesSelectOptionsLayout.addStretch(1)
     studiesVBoxLayout1.setSpacing(0)
     studiesVBoxLayout2.setSpacing(0)
-    studiesVBoxLayout1.setMargin(0)
+    studiesVBoxLayout1.setContentsMargins(0, 0, 0, 0)
     studiesVBoxLayout2.setContentsMargins(7, 3, 7, 7)
     self.studiesTableWidget.setEditTriggers(qt.QAbstractItemView.NoEditTriggers)
 
@@ -311,7 +311,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     seriesSelectOptionsWidget = qt.QWidget()
     seriesSelectOptionsLayout = qt.QHBoxLayout(seriesSelectOptionsWidget)
     seriesVBoxLayout2.addWidget(seriesSelectOptionsWidget)
-    seriesSelectOptionsLayout.setMargin(0)
+    seriesSelectOptionsLayout.setContentsMargins(0, 0, 0, 0)
     seriesSelectLabel = qt.QLabel('Select:')
     seriesSelectOptionsLayout.addWidget(seriesSelectLabel)
     self.seriesSelectAllButton = qt.QPushButton('All')
@@ -324,7 +324,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     seriesSelectOptionsLayout.addWidget(self.seriesSelectNoneButton)
     seriesVBoxLayout1.setSpacing(0)
     seriesVBoxLayout2.setSpacing(0)
-    seriesVBoxLayout1.setMargin(0)
+    seriesVBoxLayout1.setContentsMargins(0, 0, 0, 0)
     seriesVBoxLayout2.setContentsMargins(7, 3, 7, 7)
 
     seriesSelectOptionsLayout.addStretch(1)
@@ -374,7 +374,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     self.statusFrame = qt.QFrame()
     browserWidgetLayout.addWidget(self.statusFrame)
     statusHBoxLayout = qt.QHBoxLayout(self.statusFrame)
-    statusHBoxLayout.setMargin(0)
+    statusHBoxLayout.setContentsMargins(0, 0, 0, 0)
     statusHBoxLayout.setSpacing(0)
     self.statusLabel = qt.QLabel('')
     statusHBoxLayout.addWidget(self.statusLabel)
@@ -414,7 +414,7 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
 
     # connections
     self.showBrowserButton.connect('clicked(bool)', self.onShowBrowserButton)
-    self.collectionSelector.connect('currentIndexChanged(QString)', self.collectionSelected)
+    self.collectionSelector.connect('currentTextChanged(QString)', self.collectionSelected)
     self.patientsTableWidget.connect('itemSelectionChanged()', self.patientsTableSelectionChanged)
     self.studiesTableWidget.connect('itemSelectionChanged()', self.studiesTableSelectionChanged)
     self.seriesTableWidget.connect('itemSelectionChanged()', self.seriesSelected)
@@ -1008,9 +1008,9 @@ class TCIABrowserWidget(ScriptedLoadableModuleWidget):
     collections = responseString
     # populate collection selector
     n = 0
-    self.collectionSelector.disconnect('currentIndexChanged(QString)')
+    self.collectionSelector.disconnect('currentTextChanged(QString)')
     self.collectionSelector.clear()
-    self.collectionSelector.connect('currentIndexChanged(QString)', self.collectionSelected)
+    self.collectionSelector.connect('currentTextChanged(QString)', self.collectionSelected)
 
     collectionNames = []
     for collection in collections:
